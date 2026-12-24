@@ -1,0 +1,20 @@
+---
+import Layout from './Layout.astro'
+const { entry } = Astro.props
+---
+
+<Layout>
+	<title>Russellbits Projects | {entry.data.title}</title>
+	<meta property="og:title" content={entry.data.title} />
+	<meta name="date" content={entry.data.date} />
+	<article class="markdown project">
+		<slot />
+	</article>
+</Layout>
+
+<style>
+	.markdown.project {
+		width: 778px;
+		margin: 1em auto;
+	}
+</style>
