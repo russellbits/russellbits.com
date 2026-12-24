@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Title from '../../components/Title.astro'
+import ProjectPreview from '../../components/ProjectPreview.astro'
+import { getCollection } from 'astro:content'
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
+---
+
+<Layout>
+	<Title title="projects" color="mauve" align="center" />
+	<div class="grid">
+		{projects.map((entry, index) => (
+			<div class={index % 2 === 0 ? 'preview left' : 'preview right'}>
+				<ProjectPreview
+					title={entry.data.title}
+					caption={entry.data.caption}
+					projectImage={entry.data.projectImage}
+					link={`/projects/${entry.id}/`}
+					tags={entry.data.tags}
+				/>
+			</div>
+		))}
+	</div>
+</Layout>
+
+<style>
+	.grid {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		width: 75vw;
+		margin-left: 10vw;
+	}
+	.preview {
+		width: 380px;
+		margin: 1em;
+	}
+	.left {
+		grid-column-start: 1;
+		grid-column-end: 2;
+	}
+	.right {
+		grid-column-start: 2;
+		grid-column-end: 3;
+	}
+
+	/*
+	.taglist {
+		margin-top: 10px;
+	} */
+
+	@media only screen and (max-width: 768px) {
+	}
+	@media screen and (max-width: 480px) {
+	}
+</style>
