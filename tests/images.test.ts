@@ -13,6 +13,19 @@ function htmlFiles(dir: URL = dist): URL[] {
 }
 
 describe('image integrity', () => {
+  it('references every image by path, never by a leaked component or object', () => {
+    const bad: string[] = []
+    for (const file of htmlFiles()) {
+      const root = parse(readFileSync(file, 'utf8'))
+      for (const img of root.querySelectorAll('img')) {
+        const src = img.getAttribute('src') ?? ''
+        if (!src || /^(https?:)?\/\//.test(src)) continue
+        if (!src.startsWith('/')) bad.push(`${file.pathname} -> ${src.slice(0, 60)}`)
+      }
+    }
+    expect(bad).toEqual([])
+  })
+
   it('every referenced local image exists in the build', () => {
     const missing: string[] = []
     for (const file of htmlFiles()) {
