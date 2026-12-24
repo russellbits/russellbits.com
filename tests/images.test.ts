@@ -1,0 +1,28 @@
+import { describe, it, expect } from 'vitest'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
+import { parse } from 'node-html-parser'
+
+const dist = new URL('../dist/', import.meta.url)
+
+function htmlFiles(dir: URL = dist): URL[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const url = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir)
+    if (entry.isDirectory()) return entry.name === '_astro' ? [] : htmlFiles(url)
+    return entry.name.endsWith('.html') ? [url] : []
+  })
+}
+
+describe('image integrity', () => {
+  it('every referenced local image exists in the build', () => {
+    const missing: string[] = []
+    for (const file of htmlFiles()) {
+      const root = parse(readFileSync(file, 'utf8'))
+      for (const img of root.querySelectorAll('img')) {
+        const src = img.getAttribute('src')
+        if (!src || !src.startsWith('/')) continue
+        if (!existsSync(new URL('.' + src, dist))) missing.push(`${file.pathname} -> ${src}`)
+      }
+    }
+    expect(missing).toEqual([])
+  })
+})
