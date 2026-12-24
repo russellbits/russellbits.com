@@ -33,7 +33,7 @@ describe('shell', () => {
 		const hrefs = home
 			.querySelectorAll('header nav.menu > ul > li > span > a')
 			.map((a) => a.getAttribute('href'))
-		expect(hrefs).toContain('/contact')
+		expect(hrefs).toContain('/contact/')
 		expect(hrefs).toContain('http://github.com/russellbits')
 		expect(hrefs).toContain('http://linkedin.com/in/russellbits')
 		expect(hrefs).toContain('https://codepen.io/russellbits')
