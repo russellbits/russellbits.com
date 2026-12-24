@@ -1,0 +1,22 @@
+{
+	"name": "russellbits-astro",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"test": "npm run build && vitest run",
+		"test:e2e": "npm run build && playwright test"
+	},
+	"dependencies": {
+		"@astrojs/mdx": "^8.2.1",
+		"astro": "^7.5.3"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"node-html-parser": "^9.0.23",
+		"vitest": "^5.1.2"
+	}
+}

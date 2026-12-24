@@ -1,0 +1,176 @@
+/* house.css */
+
+@import url('./markdown.css');
+
+@font-face {
+	font-family: 'Raleway';
+	font-style: normal;
+	font-weight: 400;
+	src:
+		url('/fonts/Raleway/raleway-regular.woff2') format('woff2'),
+		url('/fonts/Raleway/raleway-regular.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Raleway';
+	font-style: bold;
+	font-weight: 700;
+	src:
+		url('/fonts/Raleway/raleway-bold.woff2') format('woff2'),
+		url('/fonts/Raleway/raleway-bold.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Raleway';
+	font-style: black;
+	font-weight: 900;
+	src:
+		url('/fonts/Raleway/raleway-black.woff2') format('woff2'),
+		url('/fonts/Raleway/raleway-black.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Entypo';
+	src: url('/fonts/Entypo/entypo.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+}
+
+/* Not clear why this isn't working
+@property --site-background-color {
+	syntax: '<color>';
+	inherit: false;
+	initial-value: rgba(89, 113, 226, 1);
+}
+*/
+
+* {
+	font-size: 18px;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	background-color: rgba(89, 113, 226, 1);
+	background: linear-gradient(161deg, rgba(46, 51, 75, 1) 0%, rgba(89, 113, 226, 1) 16%);
+	color: #333;
+	font-family: sans-serif;
+	/* min-height: 2000vh; */
+}
+
+/* tablet */
+@media only screen and (max-width: 768px) {
+	html {
+		overflow: scroll;
+		overflow-x: hidden;
+	}
+	::-webkit-scrollbar {
+		width: 0; /* Remove scrollbar space */
+		background: transparent; /* Optional: just make scrollbar invisible */
+	}
+	/* Optional: show position indicator in red */
+	::-webkit-scrollbar-thumb {
+		background: #ff0000;
+	}
+}
+
+/* mobile */
+@media only screen and (max-width: 480px) {
+	html {
+		overflow: scroll;
+		overflow-x: hidden;
+	}
+	body {
+		width: 90vw;
+		/* height: 2000px; */
+	}
+	::-webkit-scrollbar {
+		width: 0; /* Remove scrollbar space */
+		background: transparent; /* Optional: just make scrollbar invisible */
+	}
+	/* Optional: show position indicator in red */
+	::-webkit-scrollbar-thumb {
+		background: #ff0000;
+	}
+}
+
+h1,
+h2,
+p {
+	color: white;
+	padding: 0;
+	margin: 0;
+}
+
+h1,
+h2 {
+	font-family: 'Raleway', sans-serif;
+}
+h1 {
+	font-size: 3em;
+	font-weight: 600;
+}
+h1 > img {
+	margin-top: -18px;
+	margin-right: 14px;
+}
+h2 {
+	font-size: 1.7em;
+	font-weight: 700;
+	font-style: bold;
+	line-height: 1.7em;
+}
+h2 > a:link {
+	color: white;
+	font-size: 1.7em;
+	font-weight: 700;
+	line-height: 1em;
+	text-decoration: none;
+}
+h2 > a:visited {
+	color: white;
+}
+h2 > a:hover {
+	color: white;
+	text-decoration: underline;
+}
+p {
+	font-family: 'Georgia', serif;
+	font-size: 1em;
+	font-weight: 100;
+	line-height: 1.8em;
+}
+a:link,
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+ul {
+	list-style-type: none;
+}
+
+@media only screen and (max-width: 768px) {
+	h1 {
+		font-size: 2.5em;
+		font-weight: 600;
+	}
+	h2 {
+		font-size: 1.5em;
+		font-weight: 400;
+		line-height: 1.7em;
+	}
+}
+
+@media only screen and (max-width: 480px) {
+	h1 {
+		font-size: 2em;
+		font-weight: 600;
+	}
+	h2 {
+		font-size: 1.4em;
+		font-weight: 400;
+		line-height: 1.7em;
+	}
+}

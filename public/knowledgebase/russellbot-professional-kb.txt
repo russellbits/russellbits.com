@@ -1,0 +1,12 @@
+
+
+# Information
+
+You can contact Russell at his email address info@russellbits.com or you can contact him through the contact page on this web site.
+
+Database table `sites` has three columns:
+- `id`
+- `site_name`
+- `site_url`
+
+Russell's coding projects are available on the Github web site at his user account url https://github.com/russellbits
