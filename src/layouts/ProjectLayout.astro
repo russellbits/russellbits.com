@@ -4,9 +4,11 @@ const { entry } = Astro.props
 ---
 
 <Layout>
-	<title>Russellbits Projects | {entry.data.title}</title>
-	<meta property="og:title" content={entry.data.title} />
-	<meta name="date" content={entry.data.date} />
+	<Fragment slot="head">
+		<title>Russellbits Projects | {entry.data.title}</title>
+		<meta property="og:title" content={entry.data.title} />
+		<meta name="date" content={entry.data.date} />
+	</Fragment>
 	<article class="markdown project">
 		<slot />
 	</article>

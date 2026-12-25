@@ -26,6 +26,23 @@ describe('image integrity', () => {
     expect(bad).toEqual([])
   })
 
+  it('every url() in the built CSS resolves inside the build', () => {
+    const cssDir = new URL('_astro/', dist)
+    const missing: string[] = []
+    let checked = 0
+    for (const file of readdirSync(cssDir)) {
+      if (!file.endsWith('.css')) continue
+      const css = readFileSync(new URL(file, cssDir), 'utf8')
+      for (const match of css.matchAll(/url\((['"]?)(\/[^'")]+)\1\)/g)) {
+        checked++
+        if (!existsSync(new URL('.' + match[2], dist))) missing.push(`${file} -> ${match[2]}`)
+      }
+    }
+    // A stylesheet with no absolute url() at all would make this assertion vacuous.
+    expect(checked).toBeGreaterThan(0)
+    expect(missing).toEqual([])
+  })
+
   it('every referenced local image exists in the build', () => {
     const missing: string[] = []
     for (const file of htmlFiles()) {

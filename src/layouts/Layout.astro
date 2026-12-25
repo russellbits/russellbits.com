@@ -38,6 +38,9 @@ const layoutClass = path !== '/' ? path.slice(1).replace(/\/$/, '') : 'home'
 
 		<Navigation />
 
+		{/* Where the frozen layout rendered the projects heading: above the main grid. */}
+		<slot name="preMain" />
+
 		<main class={layoutClass}>
 			<slot />
 		</main>

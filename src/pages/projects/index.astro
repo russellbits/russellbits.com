@@ -8,7 +8,9 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <Layout>
-	<Title title="projects" color="mauve" align="center" />
+	<Fragment slot="preMain">
+		<Title title="projects" color="mauve" align="center" />
+	</Fragment>
 	<div class="grid">
 		{projects.map((entry, index) => (
 			<div class={index % 2 === 0 ? 'preview left' : 'preview right'}>
