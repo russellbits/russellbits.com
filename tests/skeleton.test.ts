@@ -12,6 +12,13 @@ describe('build output', () => {
 		const config = readFileSync(new URL('../astro.config.mjs', import.meta.url), 'utf8')
 		expect(config).toMatch(/trailingSlash:\s*'always'/)
 	})
+
+	it('emits every route as a directory, not a sibling file', () => {
+		for (const route of ['projects', 'contact', 'projects/seqseco']) {
+			expect(existsSync(new URL(`${route}/index.html`, dist)), `${route}/index.html`).toBe(true)
+			expect(existsSync(new URL(`${route}.html`, dist)), `${route}.html should not exist`).toBe(false)
+		}
+	})
 })
 
 describe('global styles', () => {

@@ -61,7 +61,7 @@ import Button from '../components/Button.astro'
 		// The new server endpoint goes here.
 		return {
 			ok: true,
-			message: `Thanks, ${values.first_name}! Your message was submitted to Russellbits.com`
+			message: `Thanks, ${values.first_name}! This form isn't connected yet — your message wasn't sent.`
 		}
 	}
 
@@ -79,7 +79,7 @@ import Button from '../components/Button.astro'
 		notice.className = 'message'
 		notice.textContent = result.message
 		form.closest('section').prepend(notice)
-		form.reset()
+		// Nothing was sent, so nothing is cleared either.
 		window.scrollTo({ top: 0, behavior: 'smooth' })
 	})
 </script>

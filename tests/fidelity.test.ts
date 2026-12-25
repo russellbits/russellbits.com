@@ -106,6 +106,16 @@ describe('the differences the port intends', () => {
     }
   })
 
+  it('never nests a paragraph inside a paragraph', () => {
+    // MDX parses indented children of a JSX <p> as a markdown block, which emits
+    // <p><p>…</p></p>. Browsers reparse that into stray empty paragraphs, so the DOM
+    // drifts from the frozen build even when the text compares equal.
+    for (const [file, html] of pages()) {
+      const nested = html.match(/<p[^>]*>\s*<p/g)?.length ?? 0
+      expect(nested, `${file} nests ${nested} paragraphs`).toBe(0)
+    }
+  })
+
   it('corrects the hiex publication date', () => {
     expect(readDist('projects/hiex-interactive-map/index.html')).toContain(
       '<meta name="date" content="2020-09-18">'

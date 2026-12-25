@@ -8,7 +8,10 @@ import { readFile, stat } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const root = fileURLToPath(new URL('../dist/', import.meta.url))
+// ROOT lets the same server serve the frozen build for route-by-route comparison.
+const root = process.env.ROOT
+	? fileURLToPath(new URL(process.env.ROOT, 'file:///'))
+	: fileURLToPath(new URL('../dist/', import.meta.url))
 const port = Number(process.env.PORT ?? 4321)
 
 const types = {

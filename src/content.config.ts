@@ -11,7 +11,13 @@ const projects = defineCollection({
 		summary: z.string(),
 		tags: z.array(z.string()),
 		projectImage: z.string(),
-		order: z.number()
+		order: z.number(),
+		// The two entries ported from .svelte bring their own <article> and page styles;
+		// the frozen build never wrapped them in the markdown layout.
+		standalone: z.boolean().default(false),
+		// The frozen build's detail pages carry the date their markdown frontmatter had,
+		// which is not always the date published in projects.json (zgear differs).
+		pageDate: z.string().optional()
 	})
 })
 

@@ -11,6 +11,7 @@ tags:
   - Supabase
 projectImage: 'telepathy/project-display-sm.png'
 order: 4
+standalone: true
 ---
 
 import Title from '../../components/Title.astro'
@@ -33,14 +34,7 @@ import Figure from '../../components/Figure.astro'
 
 	<div class="section genesis">
 		<h2>Genesis</h2>
-		<p>
-			I had always been a fan of the party game Telepathy. I was amazed when people succeeded at
-			winning the game or even getting the same concept on the first try (even knowing that
-			probablistically it has to happen). I was thinking about the game and wanting to play it on a
-			message platform, but the game doesn&#39;t function as well unless the concepts arrive at the same
-			time for both players. I saw an opportunity to design an online version of the game that could
-			use the live synch tools of <a href="http://supabase.com/">Supabase</a> to make it happen.
-		</p>
+		<p>I had always been a fan of the party game Telepathy. I was amazed when people succeeded at winning the game or even getting the same concept on the first try (even knowing that probablistically it has to happen). I was thinking about the game and wanting to play it on a message platform, but the game doesn&#39;t function as well unless the concepts arrive at the same time for both players. I saw an opportunity to design an online version of the game that could use the live synch tools of <a href="http://supabase.com/">Supabase</a> to make it happen.</p>
 
 		<Figure
 			imgUrl={`/projects/telepathy/telepathy-screen-sequence.png`}
@@ -62,15 +56,8 @@ import Figure from '../../components/Figure.astro'
 	<div class="section prototype">
 		<h2>Prototype</h2>
 
-		<p>
-			Once a general design aesthetic has been settled on, it&#39;s time to carry that look to every
-			potential screen in the app, working screens into a logical flow. I utilize <a href="https://www.sketch.com">Sketch</a> on the Mac to create these screen designs. Sketch has a modular system for graphics built into
-			it, so it is relatively easy to move from component images to component code.
-		</p>
-		<p>
-			Moving from graphics to code can involve an intermediate step which is creating a <a href="https://www.figma.com/blog/design-systems-101-what-is-a-design-system/">design system</a>. With a larger team, the design system allows for the designers on the team to make aestetic
-			changes (margins, padding, font sizes) and gives developers code to copy into the build.
-		</p>
+		<p>Once a general design aesthetic has been settled on, it&#39;s time to carry that look to every potential screen in the app, working screens into a logical flow. I utilize <a href="https://www.sketch.com">Sketch</a> on the Mac to create these screen designs. Sketch has a modular system for graphics built into it, so it is relatively easy to move from component images to component code.</p>
+		<p>Moving from graphics to code can involve an intermediate step which is creating a <a href="https://www.figma.com/blog/design-systems-101-what-is-a-design-system/">design system</a>. With a larger team, the design system allows for the designers on the team to make aestetic changes (margins, padding, font sizes) and gives developers code to copy into the build.</p>
 	</div>
 
 	{/* <div class="section execution">

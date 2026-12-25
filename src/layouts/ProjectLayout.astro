@@ -7,11 +7,17 @@ const { entry } = Astro.props
 	<Fragment slot="head">
 		<title>Russellbits Projects | {entry.data.title}</title>
 		<meta property="og:title" content={entry.data.title} />
-		<meta name="date" content={entry.data.date} />
+		{entry.data.pageDate && <meta name="date" content={entry.data.pageDate} />}
 	</Fragment>
-	<article class="markdown project">
-		<slot />
-	</article>
+	{
+		entry.data.standalone ? (
+			<slot />
+		) : (
+			<article class="markdown project">
+				<slot />
+			</article>
+		)
+	}
 </Layout>
 
 <style>
